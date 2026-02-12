@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!--
+      Google Identity Services SDK.
+      IMPORTANT: Must be served via http:// (VS Code Live Server).
+      Right-click index.html → "Open with Live Server".
+    -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+
+    <!-- ══════════════════════════════════════════════════
+         LOGIN SECTION
+         Visible by default. Hidden after sign-in.
+    ═══════════════════════════════════════════════════════ -->
+    <div id="login-section" class="container login-container">
+      <h1>My Tasks</h1>
+      <p class="login-subtitle">Sign in to use My Tasks</p>
+
+      <!--
+        ↓ PASTE YOUR GOOGLE CLIENT ID in data-client_id below ↓
+        How to get one:
+          1. Go to https://console.cloud.google.com/
+          2. APIs & Services → Credentials → OAuth 2.0 Client ID
+          3. Application type: Web application
+          4. Add http://127.0.0.1:5500 as an Authorized JavaScript Origin
+      -->
+      <div
+        id="g_id_onload"
+        data-client_id="620955675865-4d1flr06q783q34tfi4qjojtu7dcjudi.apps.googleusercontent.com"
+        data-callback="handleCredentialResponse">
+      </div>
+
+      <!-- Google renders this into the visible sign-in button -->
+      <div
+        class="g_id_signin"
+        data-type="standard"
+        data-size="large"
+        data-theme="outline"
+        data-text="sign_in_with"
+        data-shape="rectangular">
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         APP SECTION
+         Hidden until sign-in. Shown by handleCredentialResponse().
+    ═══════════════════════════════════════════════════════ -->
+    <div id="app-section" style="display:none;">
+      <div class="container">
+        <h1>My Tasks</h1>
+
+        <!-- Filled in by JS after login: avatar + name + sign-out -->
+        <div id="user-info"></div>
+
+        <!-- Input area -->
+        <div class="input-row">
+          <input
+            type="text"
+            id="task-input"
+            placeholder="What needs to be done?"
+            autocomplete="off"
+          />
+          <button id="add-btn">Add</button>
+        </div>
+
+        <!-- Task list -->
+        <ul id="task-list"></ul>
+
+        <!-- Shown when there are no tasks -->
+        <p id="empty-message">No tasks yet</p>
+      </div>
+    </div>
+
+    <!--
+      Scripts — order matters:
+        1. supabase-js CDN  → exposes the global "supabase" object
+        2. supabase.js      → creates "db" using that global
+        3. script.js        → uses "db" to read/write tasks
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
